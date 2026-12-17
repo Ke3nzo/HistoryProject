@@ -18,6 +18,9 @@
             --muted: #6b5e4f;
             --font-heading: 'Playfair Display', Georgia, serif;
             --font-body: 'Roboto', Arial, sans-serif;
+            --container-pad: clamp(16px, 4vw, 24px);
+            --section-pad: clamp(52px, 7vw, 80px);
+            --header-h: 64px;
         }
 
         * {
@@ -28,6 +31,7 @@
 
         html {
             scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
         }
 
         body {
@@ -35,25 +39,125 @@
             background-color: var(--bg);
             color: var(--text);
             line-height: 1.7;
+            overflow-x: hidden;
             background-image:
                 radial-gradient(circle at 15% 20%, rgba(201, 169, 110, 0.06) 0%, transparent 45%),
                 radial-gradient(circle at 85% 75%, rgba(139, 90, 43, 0.04) 0%, transparent 45%);
             background-attachment: fixed;
         }
 
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
         .container {
+            width: 100%;
             max-width: 1100px;
             margin: 0 auto;
-            padding: 0 24px;
+            padding: 0 var(--container-pad);
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            height: var(--header-h);
+            background: rgba(253, 250, 243, 0.92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(139, 90, 43, 0.14);
+        }
+
+        .nav-inner {
+            height: var(--header-h);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: clamp(0.95rem, 2.4vw, 1.15rem);
+            color: var(--dark);
+            text-decoration: none;
+            white-space: nowrap;
+            letter-spacing: 0.01em;
+        }
+
+        .brand span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: clamp(14px, 2.2vw, 26px);
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 400;
+            transition: color 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-toggle {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(139, 90, 43, 0.25);
+            border-radius: 10px;
+            background: #fffdf8;
+            color: var(--dark);
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 5px;
+            flex-shrink: 0;
+            padding: 0;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 20px;
+            height: 2px;
+            background: var(--dark);
+            border-radius: 2px;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+
+        .nav-toggle[aria-expanded="true"] span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .nav-toggle[aria-expanded="true"] span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-toggle[aria-expanded="true"] span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
         }
 
         .hero {
-            min-height: 100vh;
+            min-height: calc(100vh - var(--header-h));
+            min-height: calc(100svh - var(--header-h));
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 60px 24px;
+            padding: clamp(40px, 8vh, 60px) var(--container-pad);
             position: relative;
             background: linear-gradient(160deg, #f8f3ea 0%, #efe6d5 100%);
             border-bottom: 1px solid rgba(139, 90, 43, 0.15);
@@ -63,7 +167,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 28px;
+            gap: clamp(18px, 3.5vw, 28px);
             animation: heroFadeIn 1.2s ease-out;
         }
 
@@ -73,8 +177,8 @@
         }
 
         .hero-portrait {
-            width: 210px;
-            height: 210px;
+            width: clamp(140px, 24vw, 210px);
+            height: clamp(140px, 24vw, 210px);
             border-radius: 50%;
             object-fit: cover;
             border: 5px solid var(--gold);
@@ -82,13 +186,9 @@
             transition: transform 0.5s ease;
         }
 
-        .hero-portrait:hover {
-            transform: scale(1.04);
-        }
-
         .hero h1 {
             font-family: var(--font-heading);
-            font-size: clamp(2.2rem, 5vw, 3.4rem);
+            font-size: clamp(1.85rem, 6vw, 3.4rem);
             font-weight: 700;
             color: var(--dark);
             letter-spacing: 0.02em;
@@ -98,44 +198,52 @@
         .hero-dates {
             font-family: var(--font-heading);
             font-style: italic;
-            font-size: 1.3rem;
+            font-size: clamp(1.05rem, 3vw, 1.3rem);
             color: var(--accent);
             letter-spacing: 0.08em;
+            margin-top: 4px;
         }
 
         .hero-subtitle {
             max-width: 650px;
-            font-size: 1.05rem;
+            font-size: clamp(0.95rem, 2.4vw, 1.05rem);
             font-weight: 300;
             color: var(--muted);
+            padding: 0 4px;
         }
 
         .hero-divider {
             width: 80px;
             height: 2px;
             background: var(--gold);
-            margin: 4px auto;
+            margin: 0 auto;
         }
 
         section {
-            padding: 80px 0;
+            padding: var(--section-pad) 0;
+            scroll-margin-top: calc(var(--header-h) + 8px);
         }
 
         .section-title {
             font-family: var(--font-heading);
-            font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+            font-size: clamp(1.5rem, 4.5vw, 2.3rem);
             font-weight: 700;
             color: var(--dark);
             text-align: center;
             margin-bottom: 12px;
+            line-height: 1.25;
         }
 
         .section-subtitle {
             text-align: center;
             color: var(--muted);
             font-weight: 300;
-            font-size: 1rem;
-            margin-bottom: 48px;
+            font-size: clamp(0.92rem, 2.3vw, 1rem);
+            margin-bottom: clamp(28px, 5vw, 48px);
+            max-width: 680px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 4px;
         }
 
         .ornament {
@@ -143,7 +251,7 @@
             align-items: center;
             justify-content: center;
             gap: 14px;
-            margin-bottom: 48px;
+            margin: 0 auto clamp(28px, 5vw, 48px);
             color: var(--gold);
             font-size: 1.2rem;
         }
@@ -151,7 +259,7 @@
         .ornament::before,
         .ornament::after {
             content: '';
-            width: 60px;
+            width: clamp(36px, 8vw, 60px);
             height: 1px;
             background: var(--gold);
         }
@@ -159,13 +267,14 @@
         .bio-text {
             max-width: 800px;
             margin: 0 auto;
-            font-size: 1.02rem;
+            font-size: clamp(0.95rem, 2.2vw, 1.02rem);
             color: var(--text);
         }
 
         .bio-text p {
             margin-bottom: 18px;
             text-align: justify;
+            overflow-wrap: break-word;
         }
 
         .bio-text p:first-child::first-letter {
@@ -179,39 +288,35 @@
 
         .cards-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+            gap: clamp(16px, 3vw, 24px);
         }
 
         .card {
             background: #fffdf8;
             border: 1px solid rgba(139, 90, 43, 0.12);
             border-radius: 12px;
-            padding: 28px 24px;
+            padding: clamp(20px, 4vw, 28px) clamp(18px, 3.2vw, 24px);
             box-shadow: 0 4px 20px rgba(139, 90, 43, 0.06);
             transition: transform 0.35s ease, box-shadow 0.35s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 12px 32px rgba(139, 90, 43, 0.14);
+            min-width: 0;
         }
 
         .card-icon {
-            font-size: 2rem;
+            font-size: clamp(1.7rem, 4vw, 2rem);
             margin-bottom: 12px;
             display: block;
         }
 
         .card h3 {
             font-family: var(--font-heading);
-            font-size: 1.15rem;
+            font-size: clamp(1.05rem, 2.6vw, 1.15rem);
             margin-bottom: 10px;
             color: var(--dark);
         }
 
         .card p {
-            font-size: 0.93rem;
+            font-size: clamp(0.9rem, 2.2vw, 0.93rem);
             color: var(--muted);
             font-weight: 300;
         }
@@ -220,15 +325,17 @@
             background: linear-gradient(135deg, #f7f1e6 0%, #fbf8f2 100%);
             border-left: 4px solid var(--gold);
             border-radius: 0 12px 12px 0;
-            padding: 36px 40px;
+            padding: clamp(22px, 5vw, 36px) clamp(18px, 5vw, 40px);
             max-width: 860px;
             margin: 0 auto;
             box-shadow: 0 6px 24px rgba(139, 90, 43, 0.07);
+            font-size: clamp(0.95rem, 2.2vw, 1rem);
         }
 
         .biosphere-box p {
             margin-bottom: 14px;
             text-align: justify;
+            overflow-wrap: break-word;
         }
 
         .biosphere-box p:last-child {
@@ -242,27 +349,28 @@
 
         .quotes-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+            gap: clamp(24px, 4vw, 32px);
         }
 
         .quote-card {
             background: #fffdf8;
             border: 1px solid rgba(201, 169, 110, 0.3);
             border-radius: 12px;
-            padding: 28px;
+            padding: clamp(24px, 4vw, 28px) clamp(20px, 4vw, 28px) clamp(34px, 5vw, 40px);
             position: relative;
             font-style: italic;
             font-family: var(--font-heading);
-            font-size: 1.05rem;
+            font-size: clamp(0.95rem, 2.3vw, 1.05rem);
             line-height: 1.6;
             color: var(--dark);
             box-shadow: 0 4px 16px rgba(139, 90, 43, 0.05);
+            min-width: 0;
         }
 
         .quote-card::before {
             content: '«';
-            font-size: 3.5rem;
+            font-size: clamp(2.8rem, 6vw, 3.5rem);
             color: var(--gold);
             position: absolute;
             top: -8px;
@@ -273,13 +381,13 @@
 
         .quote-card::after {
             content: '»';
-            font-size: 3.5rem;
+            font-size: clamp(2.8rem, 6vw, 3.5rem);
             color: var(--gold);
             position: absolute;
-            bottom: -24px;
+            bottom: 2px;
             right: 14px;
             line-height: 1;
-            opacity: 0.6;
+            opacity: 0.5;
         }
 
         .quote-author {
@@ -293,16 +401,18 @@
         }
 
         .timeline {
+            --tl-pad: 36px;
+            --tl-line-left: 8px;
             position: relative;
             max-width: 760px;
             margin: 0 auto;
-            padding-left: 36px;
+            padding-left: var(--tl-pad);
         }
 
         .timeline::before {
             content: '';
             position: absolute;
-            left: 8px;
+            left: var(--tl-line-left);
             top: 0;
             bottom: 0;
             width: 2px;
@@ -311,13 +421,13 @@
 
         .timeline-item {
             position: relative;
-            margin-bottom: 32px;
+            margin-bottom: clamp(22px, 4vw, 32px);
         }
 
         .timeline-item::before {
             content: '';
             position: absolute;
-            left: -33px;
+            left: calc(var(--tl-line-left) + 1px - var(--tl-pad) - 6px);
             top: 6px;
             width: 12px;
             height: 12px;
@@ -330,13 +440,13 @@
         .timeline-year {
             font-family: var(--font-heading);
             font-weight: 700;
-            font-size: 1.1rem;
+            font-size: clamp(1rem, 2.6vw, 1.1rem);
             color: var(--accent);
             margin-bottom: 4px;
         }
 
         .timeline-desc {
-            font-size: 0.95rem;
+            font-size: clamp(0.9rem, 2.2vw, 0.95rem);
             color: var(--text);
         }
 
@@ -347,12 +457,12 @@
         }
 
         .facts-list li {
-            padding: 18px 0;
+            padding: clamp(14px, 2.5vw, 18px) 0;
             border-bottom: 1px solid rgba(139, 90, 43, 0.1);
             display: flex;
-            gap: 14px;
+            gap: clamp(10px, 2vw, 14px);
             align-items: flex-start;
-            font-size: 0.97rem;
+            font-size: clamp(0.9rem, 2.2vw, 0.97rem);
         }
 
         .facts-list li:last-child {
@@ -370,13 +480,16 @@
             max-width: 700px;
             margin: 0 auto;
             list-style: none;
-            columns: 1;
         }
 
         .works-list li {
             padding: 10px 0;
             border-bottom: 1px dotted rgba(139, 90, 43, 0.2);
-            font-size: 0.97rem;
+            font-size: clamp(0.9rem, 2.2vw, 0.97rem);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 2px 8px;
         }
 
         .works-list li:last-child {
@@ -386,16 +499,30 @@
         .work-year {
             color: var(--accent);
             font-weight: 500;
-            margin-right: 8px;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+
+        .works-list em {
+            color: var(--muted);
+            font-style: italic;
         }
 
         footer {
             background: var(--dark);
             color: #d4c9b8;
             text-align: center;
-            padding: 40px 24px;
+            padding: clamp(28px, 5vw, 40px) var(--container-pad);
             font-size: 0.85rem;
             line-height: 1.8;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+        }
+
+        footer p:last-child {
+            margin-bottom: 0;
         }
 
         footer a {
@@ -418,292 +545,480 @@
             transform: translateY(0);
         }
 
+        @media (hover: hover) {
+            .hero-portrait:hover {
+                transform: scale(1.04);
+            }
+
+            .card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 12px 32px rgba(139, 90, 43, 0.14);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .nav-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: var(--header-h);
+                left: 0;
+                right: 0;
+                background: rgba(253, 250, 243, 0.98);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border-bottom: 1px solid rgba(139, 90, 43, 0.14);
+                box-shadow: 0 12px 30px rgba(26, 26, 26, 0.08);
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 8px var(--container-pad) 16px;
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+                transform: translateY(-8px);
+                transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+            }
+
+            .nav-links.open {
+                opacity: 1;
+                visibility: visible;
+                pointer-events: auto;
+                transform: translateY(0);
+            }
+
+            .nav-links li {
+                width: 100%;
+                border-bottom: 1px solid rgba(139, 90, 43, 0.08);
+            }
+
+            .nav-links li:last-child {
+                border-bottom: none;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 13px 4px;
+                font-size: 1rem;
+                white-space: normal;
+            }
+        }
+
         @media (max-width: 640px) {
-            .hero-portrait {
-                width: 160px;
-                height: 160px;
+            :root {
+                --header-h: 58px;
+            }
+
+            .hero {
+                min-height: auto;
+                padding-top: 44px;
+                padding-bottom: 48px;
+            }
+
+            .bio-text p,
+            .biosphere-box p {
+                text-align: left;
+            }
+
+            .bio-text p:first-child::first-letter {
+                font-size: 2.7rem;
+                padding: 3px 8px 0 0;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quotes-grid {
+                grid-template-columns: 1fr;
             }
 
             .biosphere-box {
-                padding: 24px 20px;
+                border-left-width: 3px;
+                border-radius: 0 10px 10px 0;
             }
 
             .timeline {
-                padding-left: 28px;
+                --tl-pad: 28px;
+                --tl-line-left: 6px;
             }
 
+            .timeline-item::before {
+                top: 5px;
+                width: 11px;
+                height: 11px;
+            }
+
+            .works-list li {
+                padding: 12px 0;
+            }
+
+            footer {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            :root {
+                --container-pad: 14px;
+            }
+
+            .hero-portrait {
+                border-width: 4px;
+                box-shadow: 0 8px 24px rgba(139, 90, 43, 0.25), 0 0 0 8px rgba(201, 169, 110, 0.14);
+            }
+
+            .card,
             .quote-card {
-                padding: 22px;
-                font-size: 0.97rem;
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+
+            .timeline {
+                --tl-pad: 22px;
+                --tl-line-left: 4px;
+            }
+
+            .timeline-item::before {
+                width: 10px;
+                height: 10px;
+            }
+        }
+
+        @media (max-height: 520px) and (orientation: landscape) {
+            .hero {
+                min-height: auto;
+                padding-top: 28px;
+                padding-bottom: 28px;
+            }
+
+            .hero-portrait {
+                width: 120px;
+                height: 120px;
+            }
+
+            .hero-content {
+                gap: 14px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .hero-content,
+            .fade-in,
+            .card,
+            .hero-portrait,
+            .nav-links {
+                animation: none;
+                transition: none;
+            }
+
+            .fade-in {
+                opacity: 1;
+                transform: none;
             }
         }
     </style>
 </head>
 <body>
 
-    <header class="hero">
-        <div class="hero-content">
-            <img
-                src="https://upload.wikimedia.org/wikipedia/commons/e/ec/Vernadsky_V.I.jpg"
-                alt="Портрет Владимира Ивановича Вернадского"
-                class="hero-portrait"
-                loading="eager"
+    <header class="site-header">
+        <div class="container nav-inner">
+            <a href="#top" class="brand">В. И. <span>Вернадский</span></a>
+
+            <button
+                class="nav-toggle"
+                type="button"
+                aria-label="Открыть меню"
+                aria-expanded="false"
+                aria-controls="nav-links"
             >
-            <div>
-                <h1>Владимир Иванович<br>Вернадский</h1>
-                <div class="hero-dates">1863 — 1945</div>
-            </div>
-            <div class="hero-divider"></div>
-            <p class="hero-subtitle">
-                Естествоиспытатель-энциклопедист, мыслитель, основоположник геохимии,
-                биогеохимии и радиогеологии, создатель учения о биосфере и ноосфере.
-            </p>
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#bio">Биография</a></li>
+                <li><a href="#achievements">Наследие</a></li>
+                <li><a href="#biosphere">Биосфера</a></li>
+                <li><a href="#quotes">Цитаты</a></li>
+                <li><a href="#timeline">Хронология</a></li>
+                <li><a href="#works">Труды</a></li>
+            </ul>
         </div>
     </header>
 
-    <section id="bio">
-        <div class="container">
-            <h2 class="section-title">Жизненный путь</h2>
-            <p class="section-subtitle">От студента Петербургского университета до создателя новых научных дисциплин</p>
-            <div class="ornament">✦</div>
-            <div class="bio-text fade-in">
-                <p>
-                    Владимир Иванович Вернадский родился 28 февраля (12 марта) 1863 года в Санкт-Петербурге
-                    в семье профессора-экономиста Ивана Васильевича Вернадского. В 1881–1885 годах учился на
-                    естественном отделении физико-математического факультета Петербургского университета,
-                    где его наставником был выдающийся почвовед В. В. Докучаев.
-                </p>
-                <p>
-                    После окончания университета Вернадский стажировался в Германии, Франции, Австрии и Италии.
-                    С 1890 года — приват-доцент, а с 1898 года — профессор Московского университета. В 1911 году
-                    он покинул университет в знак протеста против репрессивной политики правительства в отношении
-                    студентов.
-                </p>
-                <p>
-                    В 1912 году Вернадский был избран академиком Петербургской академии наук. Он стоял у истоков
-                    создания Украинской академии наук (1918) и был её первым президентом. В 1922 году организовал
-                    и возглавил Радиевый институт, а в 1928 году — Биогеохимическую лабораторию Академии наук СССР,
-                    ныне носящую его имя.
-                </p>
-                <p>
-                    Скончался Владимир Иванович 6 января 1945 года в Москве. Его научное наследие охватывает
-                    минералогию, кристаллографию, геохимию, биогеохимию, радиогеологию, историю науки и философию.
-                    В 1943 году ему была присуждена Государственная премия СССР.
+    <main id="top">
+        <section class="hero">
+            <div class="hero-content">
+                <img
+                    src="https://upload.wikimedia.org/wikipedia/commons/e/ec/Vernadsky_V.I.jpg"
+                    alt="Портрет Владимира Ивановича Вернадского"
+                    class="hero-portrait"
+                    loading="eager"
+                >
+                <div>
+                    <h1>Владимир Иванович<br>Вернадский</h1>
+                    <div class="hero-dates">1863 — 1945</div>
+                </div>
+                <div class="hero-divider"></div>
+                <p class="hero-subtitle">
+                    Естествоиспытатель-энциклопедист, мыслитель, основоположник геохимии,
+                    биогеохимии и радиогеологии, создатель учения о биосфере и ноосфере.
                 </p>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="achievements" style="background: #f8f3ea;">
-        <div class="container">
-            <h2 class="section-title">Научное наследие</h2>
-            <p class="section-subtitle">Основные направления, в которых Вернадский стал первопроходцем</p>
-            <div class="ornament">✦</div>
-            <div class="cards-grid">
-                <div class="card fade-in">
-                    <span class="card-icon">⚗️</span>
-                    <h3>Геохимия</h3>
-                    <p>Наука о химическом составе Земли и закономерностях распределения химических элементов.
-                    Вернадский считается одним из её основателей.</p>
-                </div>
-                <div class="card fade-in">
-                    <span class="card-icon">🌱</span>
-                    <h3>Биогеохимия</h3>
-                    <p>Изучает геохимическую роль живых организмов. Вернадский заложил её основы в начале 1920-х
-                    годов, введя понятие «живое вещество».</p>
-                </div>
-                <div class="card fade-in">
-                    <span class="card-icon">☢️</span>
-                    <h3>Радиогеология</h3>
-                    <p>Исследование радиоактивности горных пород и её роли в геологических процессах.
-                    Организатор Радиевого института (1922).</p>
-                </div>
-                <div class="card fade-in">
-                    <span class="card-icon">🌍</span>
-                    <h3>Учение о биосфере</h3>
-                    <p>Концепция биосферы как целостной оболочки Земли, в которой живое вещество играет
-                    определяющую геологическую роль.</p>
-                </div>
-                <div class="card fade-in">
-                    <span class="card-icon">🧠</span>
-                    <h3>Учение о ноосфере</h3>
-                    <p>Идея перехода биосферы в новое состояние — сферу разума, где научная мысль становится
-                    планетарной силой.</p>
-                </div>
-                <div class="card fade-in">
-                    <span class="card-icon">📜</span>
-                    <h3>История науки</h3>
-                    <p>Глубокие исследования развития научного знания, роли науки в обществе и её связи
-                    с философией.</p>
+        <section id="bio">
+            <div class="container">
+                <h2 class="section-title">Жизненный путь</h2>
+                <p class="section-subtitle">От студента Петербургского университета до создателя новых научных дисциплин</p>
+                <div class="ornament">✦</div>
+                <div class="bio-text fade-in">
+                    <p>
+                        Владимир Иванович Вернадский родился 28 февраля (12 марта) 1863 года в Санкт-Петербурге
+                        в семье профессора-экономиста Ивана Васильевича Вернадского. В 1881–1885 годах учился на
+                        естественном отделении физико-математического факультета Петербургского университета,
+                        где его наставником был выдающийся почвовед В. В. Докучаев.
+                    </p>
+                    <p>
+                        После окончания университета Вернадский стажировался в Германии, Франции, Австрии и Италии.
+                        С 1890 года — приват-доцент, а с 1898 года — профессор Московского университета. В 1911 году
+                        он покинул университет в знак протеста против репрессивной политики правительства в отношении
+                        студентов.
+                    </p>
+                    <p>
+                        В 1912 году Вернадский был избран академиком Петербургской академии наук. Он стоял у истоков
+                        создания Украинской академии наук (1918) и был её первым президентом. В 1922 году организовал
+                        и возглавил Радиевый институт, а в 1928 году — Биогеохимическую лабораторию Академии наук СССР,
+                        ныне носящую его имя.
+                    </p>
+                    <p>
+                        Скончался Владимир Иванович 6 января 1945 года в Москве. Его научное наследие охватывает
+                        минералогию, кристаллографию, геохимию, биогеохимию, радиогеологию, историю науки и философию.
+                        В 1943 году ему была присуждена Государственная премия СССР.
+                    </p>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="biosphere">
-        <div class="container">
-            <h2 class="section-title">Биосфера и ноосфера</h2>
-            <p class="section-subtitle">Центральные концепции, определившие научное мышление XX века</p>
-            <div class="ornament">✦</div>
-            <div class="biosphere-box fade-in">
-                <p>
-                    <span class="highlight-term">Биосфера</span> — это сфера единства живого и неживого,
-                    система взаимосвязанных экосистем, являющаяся итогом развития органического мира.
-                    Вернадский ввёл классическое понятие биосферы, показав, что живое вещество планеты
-                    выступает как мощнейший геологический фактор, за многие годы существования изменивший
-                    поверхность планеты.
-                </p>
-                <p>
-                    С появлением человека и его беспрецедентного по масштабу влияния на планету начинается
-                    новая геологическая эпоха. Техногенная деятельность человечества приводит к трансформации
-                    биосферы в качественно новое состояние — <span class="highlight-term">ноосферу</span>
-                    (от греч. «ноос» — разум), «сферу разума», где разум становится важнейшим элементом и
-                    фактором развития биосферы.
-                </p>
-                <p>
-                    В работе «Биосфера и ноосфера» (1943) Вернадский писал: «Ноосфера — последнее из многих
-                    состояний биосферы в геологической истории». Человечество, как живое вещество,
-                    неразрывно связано с материально-энергетическими процессами земной оболочки и не может быть
-                    от них независимым ни на одну минуту.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <section id="quotes" style="background: #f8f3ea;">
-        <div class="container">
-            <h2 class="section-title">Мысли, опередившие время</h2>
-            <p class="section-subtitle">Избранные цитаты Владимира Ивановича Вернадского</p>
-            <div class="ornament">✦</div>
-            <div class="quotes-grid">
-                <blockquote class="quote-card fade-in">
-                    Наука неотделима от философии и не может развиваться в её отсутствии.
-                    <span class="quote-author">— В. И. Вернадский</span>
-                </blockquote>
-                <blockquote class="quote-card fade-in">
-                    Недалеко время, когда человек получит в свои руки атомную энергию… Сумеет ли человек
-                    воспользоваться этой силой, направить её на добро, а не на самоуничтожение?
-                    <span class="quote-author">— В. И. Вернадский, 1922</span>
-                </blockquote>
-                <blockquote class="quote-card fade-in">
-                    Биосфера XX столетия превращается в ноосферу, создаваемую прежде всего ростом науки,
-                    научного понимания и основанного на ней социального труда человечества.
-                    <span class="quote-author">— В. И. Вернадский</span>
-                </blockquote>
-                <blockquote class="quote-card fade-in">
-                    Учёные не должны закрывать глаза на возможные последствия их научной работы,
-                    научного прогресса. Они должны себя чувствовать ответственными за последствия их открытий.
-                    <span class="quote-author">— В. И. Вернадский</span>
-                </blockquote>
-            </div>
-        </div>
-    </section>
-
-    <section id="timeline">
-        <div class="container">
-            <h2 class="section-title">Основные вехи</h2>
-            <p class="section-subtitle">Ключевые даты жизни и научной деятельности</p>
-            <div class="ornament">✦</div>
-            <div class="timeline">
-                <div class="timeline-item fade-in">
-                    <div class="timeline-year">1863</div>
-                    <div class="timeline-desc">Рождение в Санкт-Петербурге в семье профессора-экономиста.</div>
-                </div>
-                <div class="timeline-item fade-in">
-                    <div class="timeline-year">1881–1885</div>
-                    <div class="timeline-desc">Учёба на естественном отделении Петербургского университета.</div>
-                </div>
-                <div class="timeline-item fade-in">
-                    <div class="timeline-year">1890</div>
-                    <div class="timeline-desc">Начало преподавательской деятельности в Московском университете.</div>
-                </div>
-                <div class="timeline-item fade-in">
-                    <div class="timeline-year">1898–1911</div>
-                    <div class="timeline-desc">Профессор Московского университета. Уход в отставку в знак протеста.</div>
-                </div>
-                <div class="timeline-item fade-in">
-                    <div class="timeline-year">1912</div>
-                    <div class="timeline-desc">Избрание академиком Петербургской академии наук.</div>
-                </div>
-                <div class="timeline-item fade-in">
-                    <div class="timeline-year">1918–1919</div>
-                    <div class="timeline-desc">Первый президент Украинской академии наук.</div>
-                </div>
-                <div class="timeline-item fade-in">
-                    <div class="timeline-year">1922</div>
-                    <div class="timeline-desc">Организация и руководство Радиевым институтом.</div>
-                </div>
-                <div class="timeline-item fade-in">
-                    <div class="timeline-year">1928</div>
-                    <div class="timeline-desc">Создание Биогеохимической лаборатории АН СССР.</div>
-                </div>
-                <div class="timeline-item fade-in">
-                    <div class="timeline-year">1943</div>
-                    <div class="timeline-desc">Государственная премия СССР. Работа «Биосфера и ноосфера».</div>
-                </div>
-                <div class="timeline-item fade-in">
-                    <div class="timeline-year">1945</div>
-                    <div class="timeline-desc">Смерть в Москве. Похоронен на Новодевичьем кладбище.</div>
+        <section id="achievements" style="background: #f8f3ea;">
+            <div class="container">
+                <h2 class="section-title">Научное наследие</h2>
+                <p class="section-subtitle">Основные направления, в которых Вернадский стал первопроходцем</p>
+                <div class="ornament">✦</div>
+                <div class="cards-grid">
+                    <div class="card fade-in">
+                        <span class="card-icon">⚗️</span>
+                        <h3>Геохимия</h3>
+                        <p>Наука о химическом составе Земли и закономерностях распределения химических элементов.
+                        Вернадский считается одним из её основателей.</p>
+                    </div>
+                    <div class="card fade-in">
+                        <span class="card-icon">🌱</span>
+                        <h3>Биогеохимия</h3>
+                        <p>Изучает геохимическую роль живых организмов. Вернадский заложил её основы в начале 1920-х
+                        годов, введя понятие «живое вещество».</p>
+                    </div>
+                    <div class="card fade-in">
+                        <span class="card-icon">☢️</span>
+                        <h3>Радиогеология</h3>
+                        <p>Исследование радиоактивности горных пород и её роли в геологических процессах.
+                        Организатор Радиевого института (1922).</p>
+                    </div>
+                    <div class="card fade-in">
+                        <span class="card-icon">🌍</span>
+                        <h3>Учение о биосфере</h3>
+                        <p>Концепция биосферы как целостной оболочки Земли, в которой живое вещество играет
+                        определяющую геологическую роль.</p>
+                    </div>
+                    <div class="card fade-in">
+                        <span class="card-icon">🧠</span>
+                        <h3>Учение о ноосфере</h3>
+                        <p>Идея перехода биосферы в новое состояние — сферу разума, где научная мысль становится
+                        планетарной силой.</p>
+                    </div>
+                    <div class="card fade-in">
+                        <span class="card-icon">📜</span>
+                        <h3>История науки</h3>
+                        <p>Глубокие исследования развития научного знания, роли науки в обществе и её связи
+                        с философией.</p>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="facts" style="background: #f8f3ea;">
-        <div class="container">
-            <h2 class="section-title">Интересные факты</h2>
-            <p class="section-subtitle">Штрихи к портрету учёного</p>
-            <div class="ornament">✦</div>
-            <ul class="facts-list">
-                <li class="fade-in">
-                    <span class="fact-marker">✦</span>
-                    <span>Вернадский предсказал практическое использование атомной энергии задолго до того,
-                    как это стало реальностью. В 1910 году он говорил о «силе и власти», которую даст владение
-                    запасами радия, а в 1922 году прямо писал о скором овладении атомной энергией.</span>
-                </li>
-                <li class="fade-in">
-                    <span class="fact-marker">✦</span>
-                    <span>Он был не только естествоиспытателем, но и активным общественным деятелем: участвовал
-                    в земском движении, входил в состав ЦК Конституционно-демократической партии, избирался
-                    членом Государственного совета.</span>
-                </li>
-                <li class="fade-in">
-                    <span class="fact-marker">✦</span>
-                    <span>Вернадский считал науку единой и одинаковой для всех времён и народов, а научную мысль —
-                    новой геологической силой, ранее не существовавшей.</span>
-                </li>
-                <li class="fade-in">
-                    <span class="fact-marker">✦</span>
-                    <span>В 1922–1926 годах работал в Париже, читал лекции в Сорбонне и трудился в лаборатории
-                    Марии Склодовской-Кюри.</span>
-                </li>
-                <li class="fade-in">
-                    <span class="fact-marker">✦</span>
-                    <span>Его имя носят Институт геохимии и аналитической химии РАН, Государственный геологический
-                    музей, а также множество улиц и научных учреждений.</span>
-                </li>
-            </ul>
-        </div>
-    </section>
+        <section id="biosphere">
+            <div class="container">
+                <h2 class="section-title">Биосфера и ноосфера</h2>
+                <p class="section-subtitle">Центральные концепции, определившие научное мышление XX века</p>
+                <div class="ornament">✦</div>
+                <div class="biosphere-box fade-in">
+                    <p>
+                        <span class="highlight-term">Биосфера</span> — это сфера единства живого и неживого,
+                        система взаимосвязанных экосистем, являющаяся итогом развития органического мира.
+                        Вернадский ввёл классическое понятие биосферы, показав, что живое вещество планеты
+                        выступает как мощнейший геологический фактор, за многие годы существования изменивший
+                        поверхность планеты.
+                    </p>
+                    <p>
+                        С появлением человека и его беспрецедентного по масштабу влияния на планету начинается
+                        новая геологическая эпоха. Техногенная деятельность человечества приводит к трансформации
+                        биосферы в качественно новое состояние — <span class="highlight-term">ноосферу</span>
+                        (от греч. «ноос» — разум), «сферу разума», где разум становится важнейшим элементом и
+                        фактором развития биосферы.
+                    </p>
+                    <p>
+                        В работе «Биосфера и ноосфера» (1943) Вернадский писал: «Ноосфера — последнее из многих
+                        состояний биосферы в геологической истории». Человечество, как живое вещество,
+                        неразрывно связано с материально-энергетическими процессами земной оболочки и не может быть
+                        от них независимым ни на одну минуту.
+                    </p>
+                </div>
+            </div>
+        </section>
 
-    <section id="works">
-        <div class="container">
-            <h2 class="section-title">Основные труды</h2>
-            <p class="section-subtitle">Ключевые работы, определившие развитие наук о Земле</p>
-            <div class="ornament">✦</div>
-            <ul class="works-list fade-in">
-                <li><span class="work-year">1903</span> «Основы кристаллографии»</li>
-                <li><span class="work-year">1908–1922</span> «Опыт описательной минералогии»</li>
-                <li><span class="work-year">1922–1932</span> «Биогеохимические очерки»</li>
-                <li><span class="work-year">1923–1936</span> «История минералов земной коры»</li>
-                <li><span class="work-year">1926</span> «Биосфера»</li>
-                <li><span class="work-year">1936–1938</span> «Научная мысль как планетное явление»</li>
-                <li><span class="work-year">1943</span> «Биосфера и ноосфера»</li>
-                <li><span class="work-year">1965</span> «Химическое строение биосферы Земли и её окружения» <em>(посмертно)</em></li>
-                <li><span class="work-year">1975–1977</span> «Размышления натуралиста» <em>(посмертно)</em></li>
-            </ul>
-        </div>
-    </section>
+        <section id="quotes" style="background: #f8f3ea;">
+            <div class="container">
+                <h2 class="section-title">Мысли, опередившие время</h2>
+                <p class="section-subtitle">Избранные цитаты Владимира Ивановича Вернадского</p>
+                <div class="ornament">✦</div>
+                <div class="quotes-grid">
+                    <blockquote class="quote-card fade-in">
+                        Наука неотделима от философии и не может развиваться в её отсутствии.
+                        <span class="quote-author">— В. И. Вернадский</span>
+                    </blockquote>
+                    <blockquote class="quote-card fade-in">
+                        Недалеко время, когда человек получит в свои руки атомную энергию… Сумеет ли человек
+                        воспользоваться этой силой, направить её на добро, а не на самоуничтожение?
+                        <span class="quote-author">— В. И. Вернадский, 1922</span>
+                    </blockquote>
+                    <blockquote class="quote-card fade-in">
+                        Биосфера XX столетия превращается в ноосферу, создаваемую прежде всего ростом науки,
+                        научного понимания и основанного на ней социального труда человечества.
+                        <span class="quote-author">— В. И. Вернадский</span>
+                    </blockquote>
+                    <blockquote class="quote-card fade-in">
+                        Учёные не должны закрывать глаза на возможные последствия их научной работы,
+                        научного прогресса. Они должны себя чувствовать ответственными за последствия их открытий.
+                        <span class="quote-author">— В. И. Вернадский</span>
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <section id="timeline">
+            <div class="container">
+                <h2 class="section-title">Основные вехи</h2>
+                <p class="section-subtitle">Ключевые даты жизни и научной деятельности</p>
+                <div class="ornament">✦</div>
+                <div class="timeline">
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-year">1863</div>
+                        <div class="timeline-desc">Рождение в Санкт-Петербурге в семье профессора-экономиста.</div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-year">1881–1885</div>
+                        <div class="timeline-desc">Учёба на естественном отделении Петербургского университета.</div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-year">1890</div>
+                        <div class="timeline-desc">Начало преподавательской деятельности в Московском университете.</div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-year">1898–1911</div>
+                        <div class="timeline-desc">Профессор Московского университета. Уход в отставку в знак протеста.</div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-year">1912</div>
+                        <div class="timeline-desc">Избрание академиком Петербургской академии наук.</div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-year">1918–1919</div>
+                        <div class="timeline-desc">Первый президент Украинской академии наук.</div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-year">1922</div>
+                        <div class="timeline-desc">Организация и руководство Радиевым институтом.</div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-year">1928</div>
+                        <div class="timeline-desc">Создание Биогеохимической лаборатории АН СССР.</div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-year">1943</div>
+                        <div class="timeline-desc">Государственная премия СССР. Работа «Биосфера и ноосфера».</div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-year">1945</div>
+                        <div class="timeline-desc">Смерть в Москве. Похоронен на Новодевичьем кладбище.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="facts" style="background: #f8f3ea;">
+            <div class="container">
+                <h2 class="section-title">Интересные факты</h2>
+                <p class="section-subtitle">Штрихи к портрету учёного</p>
+                <div class="ornament">✦</div>
+                <ul class="facts-list">
+                    <li class="fade-in">
+                        <span class="fact-marker">✦</span>
+                        <span>Вернадский предсказал практическое использование атомной энергии задолго до того,
+                        как это стало реальностью. В 1910 году он говорил о «силе и власти», которую даст владение
+                        запасами радия, а в 1922 году прямо писал о скором овладении атомной энергией.</span>
+                    </li>
+                    <li class="fade-in">
+                        <span class="fact-marker">✦</span>
+                        <span>Он был не только естествоиспытателем, но и активным общественным деятелем: участвовал
+                        в земском движении, входил в состав ЦК Конституционно-демократической партии, избирался
+                        членом Государственного совета.</span>
+                    </li>
+                    <li class="fade-in">
+                        <span class="fact-marker">✦</span>
+                        <span>Вернадский считал науку единой и одинаковой для всех времён и народов, а научную мысль —
+                        новой геологической силой, ранее не существовавшей.</span>
+                    </li>
+                    <li class="fade-in">
+                        <span class="fact-marker">✦</span>
+                        <span>В 1922–1926 годах работал в Париже, читал лекции в Сорбонне и трудился в лаборатории
+                        Марии Склодовской-Кюри.</span>
+                    </li>
+                    <li class="fade-in">
+                        <span class="fact-marker">✦</span>
+                        <span>Его имя носят Институт геохимии и аналитической химии РАН, Государственный геологический
+                        музей, а также множество улиц и научных учреждений.</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="works">
+            <div class="container">
+                <h2 class="section-title">Основные труды</h2>
+                <p class="section-subtitle">Ключевые работы, определившие развитие наук о Земле</p>
+                <div class="ornament">✦</div>
+                <ul class="works-list fade-in">
+                    <li><span class="work-year">1903</span> «Основы кристаллографии»</li>
+                    <li><span class="work-year">1908–1922</span> «Опыт описательной минералогии»</li>
+                    <li><span class="work-year">1922–1932</span> «Биогеохимические очерки»</li>
+                    <li><span class="work-year">1923–1936</span> «История минералов земной коры»</li>
+                    <li><span class="work-year">1926</span> «Биосфера»</li>
+                    <li><span class="work-year">1936–1938</span> «Научная мысль как планетное явление»</li>
+                    <li><span class="work-year">1943</span> «Биосфера и ноосфера»</li>
+                    <li><span class="work-year">1965</span> «Химическое строение биосферы Земли и её окружения» <em>(посмертно)</em></li>
+                    <li><span class="work-year">1975–1977</span> «Размышления натуралиста» <em>(посмертно)</em></li>
+                </ul>
+            </div>
+        </section>
+    </main>
 
     <footer>
         <div class="container">
@@ -721,16 +1036,53 @@
 
     <script>
         (function () {
+            const toggle = document.querySelector('.nav-toggle');
+            const navLinks = document.getElementById('nav-links');
+            const links = navLinks ? navLinks.querySelectorAll('a') : [];
+
+            function closeMenu() {
+                if (!navLinks || !toggle) return;
+                navLinks.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+                toggle.setAttribute('aria-label', 'Открыть меню');
+            }
+
+            if (toggle && navLinks) {
+                toggle.addEventListener('click', function () {
+                    const isOpen = navLinks.classList.toggle('open');
+                    toggle.setAttribute('aria-expanded', String(isOpen));
+                    toggle.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+                });
+
+                links.forEach(function (link) {
+                    link.addEventListener('click', closeMenu);
+                });
+
+                document.addEventListener('click', function (event) {
+                    if (!navLinks.classList.contains('open')) return;
+                    if (navLinks.contains(event.target) || toggle.contains(event.target)) return;
+                    closeMenu();
+                });
+
+                document.addEventListener('keydown', function (event) {
+                    if (event.key === 'Escape') {
+                        closeMenu();
+                    }
+                });
+            }
+
             const elements = document.querySelectorAll('.fade-in');
 
             if (!('IntersectionObserver' in window)) {
-                elements.forEach(el => el.classList.add('visible'));
+                elements.forEach(function (el) {
+                    el.classList.add('visible');
+                });
                 return;
             }
 
             const observer = new IntersectionObserver(
-                (entries) => {
-                    entries.forEach(entry => {
+                function (entries) {
+                    entries.forEach(function (entry) {
                         if (entry.isIntersecting) {
                             entry.target.classList.add('visible');
                             observer.unobserve(entry.target);
@@ -740,7 +1092,9 @@
                 { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
             );
 
-            elements.forEach(el => observer.observe(el));
+            elements.forEach(function (el) {
+                observer.observe(el);
+            });
         })();
     </script>
 
